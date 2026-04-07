@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WEB RAHASIA</title>
+    <style>
+    :root {
+        --accent-gold: #facc15;
+        --accent-pink: #f472b6;
+        --accent-red: #ef4444;
+        --bg-top: #0f172a;
+        --bg-mid: #1e1b4b;
+        --bg-bottom: #450a0a;
+        --heart-pink: rgba(255, 179, 179, 0.7); 
+    }
+
+    body, html {
+        margin: 0; padding: 0;
+        height: 100%; width: 100%;
+        font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+        overflow: hidden; 
+        background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+        overscroll-behavior: none;
+        color: #fff;
+    }
+
+    /* --- BACKGROUND HEART ANIMATION --- */
+    #background-heart-container {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .love-text-anim {
+        position: absolute;
+        color: var(--heart-pink);
+        font-size: 14px;
+        white-space: nowrap;
+        opacity: 0;
+        font-weight: bold;
+        transform: translate(-50%, -50%) scale(0);
+        animation: popIn 1.5s forwards;
+        text-shadow: 0 0 10px rgba(255, 179, 179, 0.3);
+    }
+
+    @keyframes popIn { 
+        to { opacity: 0.8; transform: translate(-50%, -50%) scale(1); } 
+    }
+
+    /* --- LOGIN UI --- */
+    #login-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+        display: flex; justify-content: center; align-items: center;
+        z-index: 9999;
+        transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .login-box {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 50px 30px;
+        border-radius: 35px;
+        text-align: center;
+        width: 85%;
+        max-width: 340px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+    }
+
+    .login-box h2 { 
+        color: #fff; margin-bottom: 35px; font-weight: 600; font-size: 1.3rem;
+        letter-spacing: 4px; text-transform: uppercase;
+    }
+
+    .input-group { margin-bottom: 20px; text-align: left; }
+    .input-group p { color: rgba(255, 255, 255, 0.5) !important; font-size: 0.7rem; margin: 8px 0 0 5px; }
+
+    .login-box input {
+        width: 100%; padding: 16px; background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px;
+        box-sizing: border-box; text-align: center; font-size: 0.9rem;
+        outline: none; color: #fff; transition: 0.3s;
+    }
+
+    .login-box input:focus { border-color: var(--accent-gold); background: rgba(255, 255, 255, 0.12); }
+
+    .btn-auth {
+        background: #fff; color: #000; border: none; padding: 16px;
+        border-radius: 15px; width: 100%; font-weight: 700; cursor: pointer;
+        margin-top: 15px; text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* --- MODERN SLIDER & CARDS --- */
+    .slider { display: flex; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); z-index: 10; position: relative; }
+    .slide { min-width: 100vw; height: 100%; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+    
+    .card { 
+        background: rgba(255, 255, 255, 0.08); 
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 40px 25px; 
+        border-radius: 35px; 
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.4); 
+        width: 90%; max-width: 340px; 
+        text-align: center; 
+        animation: cardAppear 1s ease-out;
+        position: relative; 
+    }
+    
+    @keyframes cardAppear { from {opacity: 0; transform: scale(0.9); } to {opacity: 1; transform: scale(1); } }
+
+    .photo-frame { width: 110px; height: 110px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 20px; overflow: hidden; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    .carousel-container { width: 100%; height: 200px; overflow: hidden; border-radius: 20px; position: relative; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    .carousel-slide { display: flex; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); height: 100%; }
+    .carousel-slide img { min-width: 100%; height: 100%; object-fit: cover; }
+    
+    .carousel-nav { 
+        position: absolute; top: 50%; transform: translateY(-50%); 
+        background: rgba(255,255,255,0.2); backdrop-filter: blur(5px);
+        border: none; border-radius: 50%; width: 35px; height: 35px; 
+        color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .btn-next { 
+        background: linear-gradient(135deg, #fff, #e2e8f0); 
+        color: #0f172a; border: none; padding: 15px; 
+        border-radius: 15px; font-weight: 700; cursor: pointer; 
+        width: 100%; font-size: 0.9rem; transition: 0.3s;
+    }
+    .btn-next:active { transform: scale(0.96); }
+
+    .moving-date { font-size: 1.5rem; color: var(--accent-gold); font-weight: 800; display: block; margin-bottom: 15px; letter-spacing: 2px; }
+    
+    h1 { color: #fff; font-size: 1.4rem; margin: 0 0 15px; font-weight: 600; line-height: 1.3; }
+    .card p { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+
+    #hearts-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .heart-bg { position: absolute; color: var(--accent-gold); animation: float 5s linear infinite; opacity: 0.6; }
+    @keyframes float { 0% { transform: translateY(110vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+    #error-msg { color: #fda4af; font-size: 0.8rem; margin-top: 15px; display: none; }
+</style>
+</head>
+<body>
+
+    <div id="background-heart-container"></div>
+    <div id="hearts-overlay"></div>
+
+    <audio id="bdayMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h2>Welcome Bosss</h2>
+            <div class="input-group">
+                <input type="text" id="userInput" placeholder="Username" autocomplete="off">
+                <p>Nama panjang tanpa spasi (ex: asepudin)</p>
+            </div>
+            <div class="input-group">
+                <input type="password" id="passInput" placeholder="Password" autocomplete="off">
+                <p>Tgl lahir kamu (ex: 04081980)</p>
+            </div>
+            <button class="btn-auth" onclick="validateLogin()">Unlock Experience</button>
+            <p id="error-msg">Akses ditolak. Periksa kembali datamu.</p>
+        </div>
+    </div>
+    
+    <div class="slider" id="slider">
+        <div class="slide">
+            <div class="card">
+                <div class="moving-date">08 APRIL 2026</div> 
+                <h1>Halo Sayang...</h1>
+                <p>Hari ini adalah hari yang paling spesial dalam setahun. Kamu tahu kenapa?</p>
+                <button class="btn-next" onclick="nextSlide(1)">Kenapa tuh? Klik di sini ✨</button>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <div class="photo-frame">
+                    <img src="https://i.ibb.co.com/wFT2VjyC/wara3.jpg" alt="Foto">
+                </div>
+                <h1>HBD Sayang! 🎉</h1>
+                <p>Semoga di usia baru ini, kamu semakin bahagia dan semua mimpi yang kamu kejar satu per satu jadi kenyataan. I’m so proud of you.</p>
+                <button class="btn-next" onclick="nextSlide(2)">Lihat Kenangan Kita ❤️</button>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="card">
+                <h1>Happy Birthday!</h1>
+                <div class="carousel-container">
+                    <div class="carousel-slide" id="carouselSlide">
+                        <img src="https://i.ibb.co.com/JT4Vw6x/wara2.jpg" alt="1">
+                        <img src="https://i.ibb.co.com/x8hSCv0t/azril.jpg" alt="2">
+                        <img src="https://i.ibb.co.com/QFztNQ4N/wara6.jpg" alt="3">
+                        <img src="https://i.ibb.co.com/PzJ7wC43/azril2.jpg" alt="4">
+                        <img src="https://i.ibb.co.com/M5RRMRvq/wara.jpg" alt="5">
+                        <img src="https://i.ibb.co.com/Xf726Fhr/azril3.jpg" alt="6">
+                        <img src="https://i.ibb.co.com/QF3SdXrw/wara5.jpg" alt="7">
+                        <img src="https://i.ibb.co.com/CpwwXz1M/wara7.jpg" alt="8">
+                    </div>
+                    <button class="carousel-nav" style="left:10px" onclick="moveCarousel(-1)">&#10094;</button>
+                    <button class="carousel-nav" style="right:10px" onclick="moveCarousel(1)">&#10095;</button>
+                </div>
+                <p>Bagiku, kamu itu satu-satunya yang paling spesial. Tetap jadi laki-laki hebat yang aku kenal ya! Terima kasih sudah bertahan sampai titik ini.</p>
+                <button class="btn-next" onclick="nextSlide(3)">Harapanku Untukmu 🌹</button>
+            </div>
+        </div>
+        <div class="slide"><div class="card"><h1>Harapanku...</h1><p>Semoga kamu selalu bahagia dalam hal kecil maupun besar. Semoga rejekimu terus mengalir deras.</p><button class="btn-next" onclick="nextSlide(4)">Amin.. Lanjut ✨</button></div></div>
+        <div class="slide"><div class="card"><h1>Doaku...</h1><p>Semoga kamu tidak salah memilih pasangan lagi. Jangan pernah persulit dia ya.. semoga itu aku hihi.</p><button class="btn-next" onclick="nextSlide(5)">Amin.. Lanjut ✨</button></div></div>
+        <div class="slide"><div class="card"><h1>Oh Ya...</h1><p>Jangan pernah berubah ya, tetap sayang sama akunya terus hihihi.</p><button class="btn-next" onclick="nextSlide(6)">Lanjut ✨</button></div></div>
+        <div class="slide"><div class="card"><h1>Janji Kecilku</h1><p>Selamat bertambah usia orang yang kucintai! Aku janji akan selalu ada di setiap langkahmu..</p><button class="btn-next" onclick="nextSlide(7)">Terakhir... 💖</button></div></div>
+        
+        <div class="slide">
+            <div class="card">
+                <h1>HAPPY BIRTHDAY!</h1>
+                <p>Semoga panjang umur dan sehat selalu secara jasmani dan rohani. Love you!</p>
+                <div style="font-size: 3rem; margin: 15px 0;">🎂🎁🎉</div>
+                <button class="btn-next" onclick="resetPage()">Ulangi Dari Awal</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function validateLogin() {
+        const u = document.getElementById('userInput').value.trim();
+        const p = document.getElementById('passInput').value.trim();
+        const overlay = document.getElementById('login-overlay');
+        const error = document.getElementById('error-msg');
+        const music = document.getElementById('bdayMusic');
+
+        if (u === "waraaffandi" && p === "08041980") {
+            music.play(); 
+            overlay.style.opacity = "0";
+            overlay.style.transform = "scale(1.1)";
+            setTimeout(() => { 
+                overlay.style.visibility = "hidden"; 
+                startBackgroundHeartAnim();
+            }, 800);
+        } else {
+            error.style.display = "block";
+            document.getElementById('passInput').value = "";
+        }
+    }
+
+    const slider = document.getElementById('slider');
+    function nextSlide(i) { 
+        if (slider) slider.style.transform = `translateX(-${i * 100}%)`; 
+    }
+
+    function startBackgroundHeartAnim() {
+        const heartBgContainer = document.getElementById('background-heart-container');
+        heartBgContainer.innerHTML = ''; 
+        const textStr = "I Love You";
+        const count = 180; 
+
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const span = document.createElement('span');
+                span.className = 'love-text-anim';
+                span.innerText = textStr;
+                const t = (i / count) * 2 * Math.PI;
+                const baseScale = 25; 
+                const scaleVariance = (Math.random() * 4 - 2); 
+                const scale = baseScale + scaleVariance;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                const posX = (window.innerWidth / 2) + (x * scale);
+                const posY = (window.innerHeight / 2) + (y * scale);
+                span.style.left = posX + 'px';
+                span.style.top = posY + 'px';
+                span.style.transform = `translate(-50%, -50%) rotate(${t + (Math.random() * 0.1)}rad)`;
+                heartBgContainer.appendChild(span);
+            }, i * 20);
+        }
+    }
+
+    function resetPage() {
+        document.getElementById('background-heart-container').innerHTML = '';
+        nextSlide(0);
+        setTimeout(startBackgroundHeartAnim, 1000);
+    }
+
+    function createFloatingHeart() {
+        const overlay = document.getElementById('hearts-overlay');
+        const h = document.createElement('div'); h.className = 'heart-bg'; h.innerHTML = '💛';
+        h.style.left = Math.random() * 100 + 'vw'; h.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+        overlay.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }
+    setInterval(createFloatingHeart, 500);
+
+    let carIndex = 0;
+    const carSlide = document.getElementById('carouselSlide');
+    function updateCarousel() { if (carSlide) carSlide.style.transform = `translateX(-${carIndex * 100}%)`; }
+    function moveCarousel(s) { carIndex = (carIndex + s + 8) % 8; updateCarousel(); }
+    setInterval(() => { if(carSlide) { carIndex = (carIndex + 1) % 8; updateCarousel(); } }, 3500);
+</script>
+</body>
+</html>
